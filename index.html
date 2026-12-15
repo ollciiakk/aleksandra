@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleksandra Kwaśnica · Season Pass</title>
+<meta name="description" content="Aleksandra Kwaśnica builds websites, WordPress plugins and Google Sheets tools. Project management background, 4+ years in sales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a href="#top" class="brand"><span class="brand-mark">AK</span> Aleksandra Kwaśnica</a>
+  <nav>
+    <a href="#map">Trail map</a>
+    <a href="#log">Season log</a>
+    <a href="#apres" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<!-- ============ HERO: SKIPASS ============ -->
+<section class="hero" id="top">
+  <svg class="hero-range" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 L160 190 L300 250 L460 120 L620 230 L760 150 L930 260 L1100 110 L1260 220 L1420 160 L1600 240 V420 H0Z" fill="#b9cfe6"/>
+    <path d="M0 340 L120 280 L260 330 L420 220 L560 300 L700 240 L860 330 L1040 230 L1180 300 L1340 250 L1480 310 L1600 290 V420 H0Z" fill="#dbe7f3"/>
+    <path d="M0 380 L200 330 L420 370 L640 320 L900 380 L1120 330 L1360 370 L1600 340 V420 H0Z" fill="#f6f9fc"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Season 2026/27 · Kraków, Poland</p>
+      <h1>Hi, I'm <span class="hl">Aleksandra.</span></h1>
+      <p class="aka">(most people call me Ola)</p>
+      <p class="lede">I like working with people, I like numbers that make sense, and I like it when a plan actually works. Whenever I can, I'm on skis, so I turned my CV into a ski resort. Grab the map and have a look around.</p>
+      <div class="hero-actions">
+        <a href="#map" class="btn btn-primary">Open the trail map <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hint">Tip: click the pass to flip it.</p>
+    </div>
+
+    <div class="pass-stage">
+      <div class="lanyard" aria-hidden="true"></div>
+      <button class="pass" id="pass" aria-label="Season pass. Click to flip and read about me.">
+        <div class="pass-face pass-front">
+          <div class="pass-holo" aria-hidden="true"></div>
+          <div class="pass-hole" aria-hidden="true"></div>
+          <div class="pass-head">
+            <div class="pass-logo">
+              <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30 L16 8 L24 18 L32 4 L46 30Z" fill="currentColor"/><path d="M16 8 L20 14 L13 14Z M32 4 L37 12 L27 12Z" fill="#fff"/></svg>
+              <span>AK<br>Alpine</span>
+            </div>
+            <div class="pass-type">SEASON<br>PASS</div>
+          </div>
+          <div class="pass-id">
+            <img class="pass-photo" src="img/ola.png" alt="Aleksandra Kwaśnica">
+            <div class="pass-name">Aleksandra<br>Kwaśnica</div>
+          </div>
+          <dl class="pass-fields">
+            <div><dt>Valid since</dt><dd>2022</dd></div>
+            <div><dt>Home resort</dt><dd>Kraków, PL</dd></div>
+            <div><dt>Languages</dt><dd>PL · EN C2 · DE</dd></div>
+            <div><dt>Favourite run</dt><dd>Off-piste</dd></div>
+          </dl>
+          <div class="pass-zones" aria-label="Zones">
+            <span class="z z-black">SALES</span><span class="z z-red">PROJECTS</span><span class="z z-blue">DATA</span><span class="z z-green">PEOPLE</span><span class="z z-gold">DIGITAL</span>
+          </div>
+          <div class="pass-foot">
+            <div class="barcode" id="barcode" aria-hidden="true"></div>
+            <div class="pass-no">No. AK-2627-0001</div>
+          </div>
+        </div>
+        <div class="pass-face pass-back">
+          <div class="pass-hole" aria-hidden="true"></div>
+          <p class="back-title">About the rider</p>
+          <p>Most of my work so far has been with people: three years in apartment sales, then half a year in Spain looking after customers and product catalogs.</p>
+          <p>Now I'm on a construction project, keeping an eye on invoices, orders and the budget. I like it when the numbers add up and everyone knows who's doing what.</p>
+          <p>Off the slopes: MTB, flying a drone, travelling.</p>
+          <div class="back-stats">
+            <div><b>MSc</b><span>project management</span></div>
+            <div><b>C2</b><span>English</span></div>
+            <div><b>4</b><span>countries lived in</span></div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAIL MAP ============ -->
+<section class="map-section" id="map">
+  <div class="section-head">
+    <p class="eyebrow">Trail map</p>
+    <h2>Every lift is a skill. Every run is something I did.</h2>
+    <p class="sub">Click a lift or a run sign. Colours follow the piste scale, from blue to black. No green runs here, I'm not that kind of skier.</p>
+  </div>
+
+  <div class="resort">
+  <div class="map-col">
+  <p class="map-hint"><span class="hint-sign">1</span>Click a numbered sign or a lift name. Hover to take a peek.</p>
+  <div class="map-wrap">
+    <div class="map-scroll">
+      <svg class="map" id="mapSvg" viewBox="0 0 1600 900" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Illustrated ski resort map. Four lifts represent skills, five runs represent projects.</title>
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9cc3e8"/><stop offset="1" stop-color="#e8f1fa"/>
+          </linearGradient>
+          <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef4fa"/><stop offset="1" stop-color="#dfe9f3"/>
+          </linearGradient>
+          <linearGradient id="farG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f7fc"/><stop offset="1" stop-color="#b8cde3"/>
+          </linearGradient>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+        </defs>
+
+        <rect width="1600" height="900" fill="url(#skyG)"/>
+        <g class="sun"><circle cx="1360" cy="120" r="46" fill="#fff6dc"/><circle cx="1360" cy="120" r="80" fill="#fff6dc" opacity=".25"/></g>
+
+        <!-- far range -->
+        <path d="M0 440 L150 350 L300 380 L420 300 L520 330 L720 250 L850 300 L1080 230 L1180 290 L1350 260 L1450 310 L1600 290 V900 H0Z" fill="url(#farG)"/>
+
+        <!-- main massif -->
+        <path id="massif" d="M0 560 L110 470 L262 392 L360 440 L450 300 L560 175 L640 240 L720 300 L820 290 L900 262 L975 250 L1060 300 L1160 370 L1275 340 L1380 400 L1500 440 L1600 480 V900 H0Z" fill="url(#snowG)"/>
+        <!-- shaded faces -->
+        <g fill="#b7c9de" opacity=".55">
+          <path d="M560 175 L640 240 L720 300 L660 520 L600 410 L585 300Z"/>
+          <path d="M975 250 L1060 300 L1160 370 L1090 540 L1010 430 L995 330Z"/>
+          <path d="M262 392 L360 440 L340 580 L290 500Z"/>
+          <path d="M1275 340 L1380 400 L1500 440 L1380 580 L1310 480Z"/>
+          <path d="M450 300 L490 260 L470 380Z" opacity=".7"/>
+        </g>
+        <!-- rock lines -->
+        <g stroke="#8fa6c0" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round">
+          <path d="M560 175 L548 215 L556 250"/><path d="M975 250 L966 285"/><path d="M262 392 L255 420"/><path d="M1275 340 L1268 370"/><path d="M450 300 L440 330"/>
+        </g>
+
+        <g id="forest"></g>
+        <g id="village"></g>
+
+        <!-- RUNS (projects) -->
+        <g id="runs">
+          <g class="run" data-id="elewax" data-color="black" tabindex="0" role="button" aria-label="Run 1, black: ELEWAX real estate sales">
+            <path class="run-hit" d="M556 195 C 520 300 610 380 560 470 S 470 620 520 790"/>
+            <path class="run-case" d="M556 195 C 520 300 610 380 560 470 S 470 620 520 790"/>
+            <path class="run-line" d="M556 195 C 520 300 610 380 560 470 S 470 620 520 790"/>
+          </g>
+          <g class="run" data-id="madico" data-color="blue" tabindex="0" role="button" aria-label="Run 2, blue: Madico&amp;Villarroel sales and marketing">
+            <path class="run-hit" d="M570 200 C 650 320 600 420 690 520 S 730 700 660 792"/>
+            <path class="run-case" d="M570 200 C 650 320 600 420 690 520 S 730 700 660 792"/>
+            <path class="run-line" d="M570 200 C 650 320 600 420 690 520 S 730 700 660 792"/>
+          </g>
+          <g class="run" data-id="solid" data-color="red" tabindex="0" role="button" aria-label="Run 3, red: Solid MJK project support">
+            <path class="run-hit" d="M978 262 C 1040 360 940 440 1010 540 S 1080 700 1000 792"/>
+            <path class="run-case" d="M978 262 C 1040 360 940 440 1010 540 S 1080 700 1000 792"/>
+            <path class="run-line" d="M978 262 C 1040 360 940 440 1010 540 S 1080 700 1000 792"/>
+          </g>
+          <g class="run" data-id="plugin" data-color="black" tabindex="0" role="button" aria-label="Run 4, black: price transparency plugin">
+            <path class="run-hit" d="M1280 352 C 1330 450 1230 520 1300 620 S 1380 740 1290 800"/>
+            <path class="run-case" d="M1280 352 C 1330 450 1230 520 1300 620 S 1380 740 1290 800"/>
+            <path class="run-line" d="M1280 352 C 1330 450 1230 520 1300 620 S 1380 740 1290 800"/>
+          </g>
+          <g class="run" data-id="zacisze" data-color="red" tabindex="0" role="button" aria-label="Run 5, red: Zacisze Witosa website">
+            <path class="run-hit" d="M1270 354 C 1200 440 1250 540 1170 640 S 1110 760 1175 800"/>
+            <path class="run-case" d="M1270 354 C 1200 440 1250 540 1170 640 S 1110 760 1175 800"/>
+            <path class="run-line" d="M1270 354 C 1200 440 1250 540 1170 640 S 1110 760 1175 800"/>
+          </g>
+        </g>
+
+        <!-- LIFTS (skills), drawn by JS -->
+        <g id="lifts"></g>
+        <!-- run signs + peak labels, drawn by JS -->
+        <g id="signs"></g>
+      </svg>
+    </div>
+
+    <div class="map-tip" id="mapTip" hidden></div>
+  </div>
+
+  <div class="legend" id="legend" aria-label="All runs and lifts">
+    <div class="legend-col">
+      <p class="legend-h">Runs · projects</p>
+      <div id="legendRuns"></div>
+    </div>
+    <div class="legend-col">
+      <p class="legend-h">Lifts · skills</p>
+      <div id="legendLifts"></div>
+    </div>
+  </div>
+  </div>
+  <aside class="board" aria-live="polite"><article class="board-card" id="panelBody"></article></aside>
+  </div>
+</section>
+
+<!-- ============ SEASON LOG ============ -->
+<section class="log" id="log">
+  <div class="section-head">
+    <p class="eyebrow">Season log</p>
+    <h2>Where I've been riding so far.</h2>
+  </div>
+  <ol class="log-list">
+    <li>
+      <span class="log-season">Aug 2026 – now</span>
+      <div class="log-main"><b>Solid MJK</b> <em>Poland</em><span>Business Administration &amp; Project Support</span></div>
+      <p>Supplier invoices, material orders, and keeping an eye on spend and delivery dates so the build stays on budget. I also write up meetings with investors and contractors, and look after the project's website and Facebook page.</p>
+      <span class="log-badge b-blue">Now</span>
+    </li>
+    <li>
+      <span class="log-season">Oct 2025 – Mar 2026</span>
+      <div class="log-main"><b>Madico&amp;Villarroel</b> <em>Spain</em><span>Sales &amp; Marketing</span></div>
+      <p>Kept product catalogs correct on several online sales platforms, answered customer questions (around 100 a month), and helped plan social media and ad campaigns.</p>
+      <span class="log-badge b-red">Abroad</span>
+    </li>
+    <li>
+      <span class="log-season">Jul 2022 – Oct 2025</span>
+      <div class="log-main"><b>ELEWAX</b> <em>Poland</em><span>Real Estate Sales &amp; Customer Service</span></div>
+      <p>Selling apartments from start to finish: first call, viewings, negotiating, signing, and now and then a complaint to sort out. Plus the presentations and listings that brought buyers in.</p>
+      <span class="log-badge b-black">3 seasons</span>
+    </li>
+    <li class="edu">
+      <span class="log-season">2023 – 2025</span>
+      <div class="log-main"><b>MSc Project Management</b> <em>Cracow University of Economics</em><span>Semester abroad: Yildiz Technical University, Istanbul</span></div>
+      <span class="log-badge b-green">MSc</span>
+    </li>
+    <li class="edu">
+      <span class="log-season">2020 – 2023</span>
+      <div class="log-main"><b>BSc Business Innovation</b> <em>Cracow University of Economics</em><span>Semester abroad: Corvinus University of Budapest</span></div>
+      <span class="log-badge b-green">BSc</span>
+    </li>
+  </ol>
+  <div class="gear">
+    <p class="legend-h">Gear bag</p>
+    <ul>
+      <li>Excel</li><li>PowerPoint</li><li>Tableau</li><li>Google Workspace</li><li>SAP (basic)</li><li>Asana</li><li>Lean Six Sigma</li><li>WordPress</li><li>Elementor</li><li>Custom plugins</li><li>Figma</li><li>Canva</li><li>CapCut</li><li>Drone</li>
+    </ul>
+    <p class="legend-h offpiste-h">Off-piste</p>
+    <p class="offpiste">Skiing (obviously), MTB, flying a drone and travelling. On the side I also look after the Facebook page of a housing development: posts, short videos from the building site, and now and then some footage from the drone.</p>
+  </div>
+</section>
+
+<!-- ============ APRÈS ============ -->
+<section class="apres" id="apres">
+  <div class="apres-inner">
+    <p class="eyebrow">Après-ski</p>
+    <h2>Let's take the next lift together.</h2>
+    <p>If you think I'd fit in your team, drop me a line. I reply faster than a chairlift.</p>
+    <div class="hero-actions center">
+      <a class="btn btn-primary" href="mailto:olakwasnica@gmail.com">olakwasnica@gmail.com</a>
+      <a class="btn btn-ghost light" href="https://www.linkedin.com/in/aleksandra-kwasnica/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <svg class="apres-range" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 200 L0 120 L180 60 L320 110 L520 20 L700 100 L880 40 L1080 120 L1260 50 L1440 100 L1600 70 V200Z" fill="#16294a"/>
+  </svg>
+  <footer>© 2026 Aleksandra Kwaśnica · hand-drawn trail map, no lifts were harmed</footer>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
