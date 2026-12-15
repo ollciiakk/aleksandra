@@ -286,3 +286,5 @@ h2{font-size:clamp(38px,5vw,72px)}
 .map.focus .lift:not(.on){opacity:.45}
 .map.focus .lift:not(.on) .peak-tag{opacity:1}
 .map.focus .lift:not(.on):hover{opacity:1}
+.map-col,.board{min-width:0}
+@media (max-width:1100px){.resort{grid-template-columns:minmax(0,1fr)}}
